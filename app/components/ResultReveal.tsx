@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 type Phase = "loading" | "reveal";
 
 const loadingMessages = [
-    "Scanning your answers...",
-    "Analyzing compatibility...",
-    "Cross-referencing love data...",
-    "Calculating heart frequencies...",
-    "Almost there...",
-    "Finalizing results...",
+    "Đang quét câu trả lời...",
+    "Phân tích độ tương hợp...",
+    "Đối chiếu dữ liệu tình yêu...",
+    "Tính toán nhịp đập trái tim...",
+    "Sắp xong rồi...",
+    "Hoàn tất kết quả...",
 ];
 
 export default function ResultReveal() {
@@ -60,7 +60,7 @@ export default function ResultReveal() {
             {phase === "loading" && (
                 <>
                     <h2 className="page-title" style={{ fontSize: "1.8rem", marginBottom: "1.5rem" }}>
-                        Analyzing Results... 🔮
+                        Đang Phân Tích Kết Quả... 🔮
                     </h2>
 
                     <div className="loading-percentage">{percentage}%</div>
@@ -78,13 +78,13 @@ export default function ResultReveal() {
                     <span className="match-heart">💖</span>
                     <div className="loading-percentage" style={{ fontSize: "3.5rem" }}>100%</div>
                     <h2 className="page-title" style={{ fontSize: "1.6rem", marginBottom: "0.5rem" }}>
-                        Perfect Match Found!
+                        Tìm Thấy Đối Tượng Hoàn Hảo!
                     </h2>
                     <p className="page-subtitle" style={{ marginBottom: "1rem", fontSize: "1rem" }}>
-                        The stars have aligned. The data doesn&apos;t lie. 💫
+                        Các vì sao đã sắp đặt. Dữ liệu không bao giờ nói dối. 💫
                     </p>
                     <button className="btn-primary" onClick={handleAccept}>
-                        Will you accept to reveal? 💝
+                        Bạn có muốn xem không? 💝
                     </button>
                 </div>
             )}

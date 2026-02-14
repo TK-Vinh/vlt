@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import FloatingHearts from "../components/FloatingHearts";
 
-const noTexts = ["No 💔", "Are you sure? 🤔", "Think again! 😅", "Please? 🥺", "Pretty please? 😢", "Don't do this 😭"];
+const noTexts = ["Không 💔", "Chắc chưa? 🤔", "Suy nghĩ lại đi! 😅", "Làm ơn mà? 🥺", "Xin bạn đó 😢", "Đừng mà 😭"];
 
 export default function ProposalPage() {
     const router = useRouter();
@@ -73,7 +73,7 @@ export default function ProposalPage() {
                         <div className="sender-photo">
                             <Image
                                 src="/photo.jpg"
-                                alt="From me to you"
+                                alt="Từ anh gửi đến em"
                                 width={140}
                                 height={140}
                                 style={{ objectFit: "cover", borderRadius: "50%" }}
@@ -85,11 +85,11 @@ export default function ProposalPage() {
                             <span className="rose-icon">🌹</span>
                         </div>
                     </div>
-                    <p className="sender-label">For you, with all my heart...</p>
+                    <p className="sender-label">Gửi đến em, bằng cả trái tim...</p>
                 </div>
 
                 <h1 className="proposal-title">
-                    Will you be my<br />Valentine? 💝
+                    Em có muốn làm<br />Valentine của anh không? 💝
                 </h1>
 
                 <div
@@ -104,7 +104,7 @@ export default function ProposalPage() {
                 >
                     {/* Yes Button - centered and prominent */}
                     <button className="btn-yes" onClick={handleYes}>
-                        Yes ❤️
+                        Có ❤️
                     </button>
 
                     {/* No Button - runs away! */}

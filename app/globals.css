@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
-
 :root {
   --rose-deep: #e11d48;
   --rose-medium: #f43f5e;
@@ -34,7 +32,7 @@ body {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   background: linear-gradient(135deg, #0f0515 0%, #1e0a2e 25%, #2d1050 50%, #3b0d3e 75%, #1a0520 100%);
   color: var(--text-primary);
   min-height: 100vh;
@@ -46,7 +44,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif), Georgia, serif;
 }
 
 /* ===== Floating Hearts Background ===== */
@@ -210,7 +208,7 @@ h6 {
 }
 
 .question-text {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.45rem;
   font-weight: 600;
   text-align: center;
@@ -221,7 +219,7 @@ h6 {
 
 .question-number {
   display: block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -247,7 +245,7 @@ h6 {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
   font-weight: 400;
   cursor: pointer;
@@ -344,7 +342,7 @@ h6 {
 }
 
 .loading-percentage {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 4rem;
   font-weight: 800;
   background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
@@ -378,7 +376,7 @@ h6 {
 }
 
 .match-name {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 2rem;
   font-weight: 700;
   color: var(--rose-light);
@@ -423,7 +421,7 @@ h6 {
   color: white;
   border: none;
   border-radius: 999px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
@@ -471,7 +469,7 @@ h6 {
   color: white;
   border: 2px solid rgba(255, 255, 255, 0.15);
   border-radius: 999px;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
@@ -513,7 +511,7 @@ h6 {
   color: var(--text-secondary);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
   font-weight: 400;
   cursor: pointer;
@@ -622,7 +620,7 @@ h6 {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1rem;
   color: var(--gold-light);
   letter-spacing: 0.05em;
@@ -798,7 +796,7 @@ h6 {
 }
 
 .sender-label {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: 1.1rem;
   color: var(--rose-light);
@@ -926,5 +924,308 @@ h6 {
 
   .sender-label {
     font-size: 0.95rem;
+  }
+}
+
+/* ===== Love Letter Component ===== */
+.love-letter-wrapper {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+}
+
+.envelope-container {
+  cursor: pointer;
+  perspective: 1000px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.envelope-container:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.envelope {
+  width: 120px;
+  height: 80px;
+  background: #f43f5e;
+  position: relative;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.envelope::before {
+  /* Flap */
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-top: 45px solid #fb7185;
+  /* Lighter flap */
+  z-index: 2;
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+
+.envelope-container:hover .envelope::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope-pocket {
+  /* Using pseudo-elements for actual structure is better but simple div works */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid #f43f5e;
+  border-right: 60px solid #f43f5e;
+  border-bottom: 40px solid #e11d48;
+  /* Darker bottom */
+  transform: rotate(180deg);
+  /* Actually simpler to just use borders */
+}
+
+/* Simplified CSS Envelope */
+.envelope {
+  background: #e11d48;
+  overflow: visible;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-top: 45px solid #fb7185;
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 0.4s 0.1s ease;
+}
+
+.envelope-container:hover .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid #f43f5e;
+  border-right: 60px solid #f43f5e;
+  border-bottom: 40px solid #be123c;
+  z-index: 2;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+/* Fix pocket shape - simplistic approach using borders on pseudo elements is tricky without careful sizing. 
+   Let's use a solid color block for body and overlay diagonals. */
+
+.envelope {
+  background-color: #f43f5e;
+}
+
+.envelope-pocket {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 2;
+  background:
+    conic-gradient(from 225deg at 50% 100%, #e11d48 90deg, transparent 90deg);
+  /* The pocket logic is failing in my head, let's stick to the simplest visual: rect with triangle on top */
+}
+
+/* Reset for safety and simplicity */
+.envelope {
+  background: #e11d48;
+  display: flex;
+  justify-content: center;
+}
+
+.envelope-flap {
+  border-top-color: #fb7185;
+}
+
+/* Re-implementing envelope style cleanly */
+.envelope {
+  background: #e11d48;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  background: #f43f5e;
+  z-index: 2;
+}
+
+.envelope-flap {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fb7185;
+  clip-path: polygon(0 0, 100% 0, 50% 52%);
+  position: absolute;
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+
+.envelope-container:hover .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.letter-preview {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  background: white;
+  z-index: 1;
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+  border-radius: 2px;
+}
+
+.envelope-container:hover .letter-preview {
+  transform: translateY(-30px);
+  z-index: 2;
+}
+
+.heart-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  font-size: 1.5rem;
+  transition: opacity 0.2s;
+}
+
+.envelope-container:hover .heart-seal {
+  opacity: 0;
+}
+
+.click-instruction {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  opacity: 0.8;
+  animation: fadeIn 1.5s infinite alternate;
+}
+
+/* Modal */
+.letter-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.letter-card {
+  background: #fffbef;
+  /* Cream paper */
+  width: 100%;
+  max-width: 500px;
+  min-height: 200px;
+  padding: 3rem;
+  border-radius: 8px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: openLetter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  color: #333;
+}
+
+.letter-content {
+  font-family: var(--font-serif), Georgia, serif;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.letter-greeting {
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #be123c;
+  font-size: 1.2rem;
+}
+
+.letter-signature {
+  margin-top: 2rem;
+  text-align: right;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+}
+
+.letter-signer {
+  font-weight: 700;
+  text-align: right;
+  font-size: 1.4rem;
+  color: #be123c;
+  margin-top: 0.5rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #be123c;
+}
+
+@keyframes openLetter {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

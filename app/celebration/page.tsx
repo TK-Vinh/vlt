@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import FloatingHearts from "../components/FloatingHearts";
+import LoveLetter from "../components/LoveLetter";
 
 const heartShapes = ["💕", "💗", "💖", "💘", "💝", "❤️", "🩷", "🌹", "✨", "💐"];
 
@@ -114,19 +115,16 @@ export default function CelebrationPage() {
                 <div className="celebration-container">
                     <span className="celebration-emoji">🎉</span>
 
+
+
                     <h1 className="celebration-title">
-                        Yay! I knew you&apos;d<br />say yes!
+                        Yay! Anh biết em<br />sẽ đồng ý mà!
                     </h1>
 
-                    <p className="celebration-message">
-                        You just made me the <strong>happiest person</strong> in the whole world.
-                        <br /><br />
-                        Thank you for choosing me. I promise to fill every day with
-                        love, laughter, and all the late-night snacks you could ever want. 💕
-                    </p>
+                    <LoveLetter />
 
                     <div className="celebration-date">
-                        💌 Valentine&apos;s Day 2026 💌
+                        💌 Ngày Valentine 2026 💌
                     </div>
                 </div>
             </div>

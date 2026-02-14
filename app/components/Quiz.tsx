@@ -13,35 +13,35 @@ interface Question {
 
 const questions: Question[] = [
     {
-        question: "What's the superior late-night snack? 🌙",
+        question: "Đồ ăn khuya tuyệt nhất là gì? 🌙",
         options: [
-            { emoji: "🍕", label: "Pizza — always reliable" },
-            { emoji: "🍦", label: "Ice cream — sweet dreams" },
-            { emoji: "🍜", label: "Instant noodles — the true comfort" },
+            { emoji: "🍕", label: "Pizza — luôn luôn đáng tin" },
+            { emoji: "🍦", label: "Kem — ngọt ngào như giấc mơ" },
+            { emoji: "🍜", label: "Mì gói — chân ái đích thực" },
         ],
     },
     {
-        question: "Pick the perfect movie night vibe 🎬",
+        question: "Chọn không khí xem phim hoàn hảo 🎬",
         options: [
-            { emoji: "👻", label: "Horror & Cuddles" },
-            { emoji: "😂", label: "Comedy & Laughs" },
-            { emoji: "💕", label: "Romance & Happy Tears" },
+            { emoji: "👻", label: "Kinh dị & Ôm nhau" },
+            { emoji: "😂", label: "Hài hước & Cười nghiêng ngả" },
+            { emoji: "💕", label: "Lãng mạn & Nước mắt hạnh phúc" },
         ],
     },
     {
-        question: "Your ideal weekend together? ☀️",
+        question: "Cuối tuần lý tưởng bên nhau? ☀️",
         options: [
-            { emoji: "🏠", label: "Cozy day at home" },
-            { emoji: "🏔️", label: "Adventure outside" },
-            { emoji: "🍱", label: "Epic food crawl" },
+            { emoji: "🏠", label: "Ở nhà ấm cúng" },
+            { emoji: "🏔️", label: "Phiêu lưu bên ngoài" },
+            { emoji: "🍱", label: "Đi ăn sập tiệm" },
         ],
     },
     {
-        question: "The most important quality in a Valentine? 💝",
+        question: "Phẩm chất quan trọng nhất của một nửa? 💝",
         options: [
-            { emoji: "😄", label: "Makes you laugh until it hurts" },
-            { emoji: "🎵", label: "Has impeccable taste in music" },
-            { emoji: "🤗", label: "Always there when it matters" },
+            { emoji: "😄", label: "Làm bạn cười đến đau bụng" },
+            { emoji: "🎵", label: "Gu nhạc cực kỳ hợp" },
+            { emoji: "🤗", label: "Luôn ở bên khi cần" },
         ],
     },
 ];
@@ -75,8 +75,8 @@ export default function Quiz({ onComplete }: QuizProps) {
 
     return (
         <div className="glass-card">
-            <h1 className="page-title">Find Your Perfect Valentine 💘</h1>
-            <p className="page-subtitle">Answer a few questions and discover your match...</p>
+            <h1 className="page-title">Tìm Nửa Kia Hoàn Hảo 💘</h1>
+            <p className="page-subtitle">Trả lời vài câu hỏi và khám phá người ấy của bạn...</p>
 
             {/* Progress Dots */}
             <div className="progress-dots">
@@ -99,7 +99,7 @@ export default function Quiz({ onComplete }: QuizProps) {
             >
                 <p className="question-text">
                     <span className="question-number">
-                        Question {currentIndex + 1} of {questions.length}
+                        Câu hỏi {currentIndex + 1} / {questions.length}
                     </span>
                     {question.question}
                 </p>
