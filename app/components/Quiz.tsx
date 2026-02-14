@@ -15,33 +15,33 @@ const questions: Question[] = [
     {
         question: "Đồ ăn khuya tuyệt nhất là gì? 🌙",
         options: [
-            { emoji: "🍕", label: "Pizza — luôn luôn đáng tin" },
-            { emoji: "🍦", label: "Kem — ngọt ngào như giấc mơ" },
-            { emoji: "🍜", label: "Mì gói — chân ái đích thực" },
+            { emoji: "🍕", label: "Pizza" },
+            { emoji: "🍦", label: "Kem" },
+            { emoji: "🍜", label: "Mì cay" },
         ],
     },
     {
-        question: "Chọn không khí xem phim hoàn hảo 🎬",
+        question: "Loại phim ta hay coi? 🎬",
         options: [
-            { emoji: "👻", label: "Kinh dị & Ôm nhau" },
-            { emoji: "😂", label: "Hài hước & Cười nghiêng ngả" },
-            { emoji: "💕", label: "Lãng mạn & Nước mắt hạnh phúc" },
+            { emoji: "👻", label: "Kinh dị" },
+            { emoji: "😂", label: "Hài hước" },
+            { emoji: "💕", label: "Lãng mạn & Drama" },
         ],
     },
     {
         question: "Cuối tuần lý tưởng bên nhau? ☀️",
         options: [
-            { emoji: "🏠", label: "Ở nhà ấm cúng" },
-            { emoji: "🏔️", label: "Phiêu lưu bên ngoài" },
-            { emoji: "🍱", label: "Đi ăn sập tiệm" },
+            { emoji: "🏠", label: "Ở nhà chill" },
+            { emoji: "🏔️", label: "Đi khắp phố phường" },
+            { emoji: "🍱", label: "Đi tìm chỗ đớp" },
         ],
     },
     {
-        question: "Phẩm chất quan trọng nhất của một nửa? 💝",
+        question: "Phẩm chất quan trọng nhất của nửa kia? 💝",
         options: [
-            { emoji: "😄", label: "Làm bạn cười đến đau bụng" },
-            { emoji: "🎵", label: "Gu nhạc cực kỳ hợp" },
-            { emoji: "🤗", label: "Luôn ở bên khi cần" },
+            { emoji: "😄", label: "Làm em cười đến híp mắt" },
+            { emoji: "🎵", label: "Gu nhạc hợp gu" },
+            { emoji: "🤗", label: "Luôn ở bên em khi cần" },
         ],
     },
 ];
