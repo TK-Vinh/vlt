@@ -27,7 +27,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   overflow-x: hidden;
 }
@@ -39,7 +40,12 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Playfair Display', Georgia, serif;
 }
 
@@ -68,12 +74,15 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(0) rotate(0deg) scale(1);
     opacity: 0;
   }
+
   10% {
     opacity: 0.15;
   }
+
   90% {
     opacity: 0.15;
   }
+
   100% {
     transform: translateY(-110vh) rotate(360deg) scale(0.5);
     opacity: 0;
@@ -114,6 +123,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(40px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -180,6 +190,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateX(30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -191,6 +202,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 1;
     transform: translateX(0);
   }
+
   to {
     opacity: 0;
     transform: translateX(-30px);
@@ -322,8 +334,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .loading-percentage {
@@ -353,6 +370,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: scale(0.8);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -375,10 +393,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.15); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.1); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.15);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.1);
+  }
 }
 
 /* ===== Buttons ===== */
@@ -460,6 +491,7 @@ h1, h2, h3, h4, h5, h6 {
       0 4px 30px rgba(225, 29, 72, 0.4),
       0 0 60px rgba(225, 29, 72, 0.15);
   }
+
   100% {
     box-shadow:
       0 4px 40px rgba(225, 29, 72, 0.6),
@@ -514,9 +546,11 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: scale(0.5) translateY(30px);
   }
+
   50% {
     transform: scale(1.05) translateY(-5px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -535,6 +569,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: scale(0);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -555,8 +590,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .celebration-message {
@@ -611,9 +653,11 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-50px) rotate(0deg);
     opacity: 0;
   }
+
   10% {
     opacity: 0.6;
   }
+
   100% {
     transform: translateY(110vh) rotate(720deg);
     opacity: 0;
@@ -631,8 +675,189 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes sparkle {
-  0%, 100% { opacity: 0; transform: scale(0); }
-  50% { opacity: 1; transform: scale(1); }
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== Responsive ===== */
+/* ===== Proposal Sender (Photo + Rose) ===== */
+.proposal-sender {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sender-photo-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.sender-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--rose-medium);
+  position: relative;
+  z-index: 2;
+  box-shadow:
+    0 0 30px rgba(225, 29, 72, 0.3),
+    0 0 60px rgba(225, 29, 72, 0.15);
+  animation: photoFloat 3s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.sender-photo-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.25) 0%, transparent 70%);
+  animation: glowPulse 2.5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.sending-rose {
+  position: absolute;
+  z-index: 3;
+  right: -20px;
+  bottom: 5px;
+  animation: sendRose 3s ease-in-out infinite;
+}
+
+.rose-icon {
+  font-size: 2.5rem;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.5));
+}
+
+@keyframes sendRose {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  40% {
+    transform: translate(30px, -40px) scale(1.3) rotate(-15deg);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(50px, -60px) scale(1.5) rotate(-10deg);
+    opacity: 0.8;
+  }
+
+  85% {
+    transform: translate(60px, -70px) scale(1.6) rotate(-5deg);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translate(65px, -75px) scale(1.7) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.sender-label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--rose-light);
+  text-align: center;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+  animation: fadeInUp 1s 0.5s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Floating Roses Background ===== */
+.floating-roses {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-rose {
+  position: absolute;
+  top: -60px;
+  font-size: 1.8rem;
+  opacity: 0;
+  animation: roseFloat linear infinite;
+}
+
+@keyframes roseFloat {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.5;
+  }
+
+  80% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg) scale(0.6);
+    opacity: 0;
+  }
 }
 
 /* ===== Responsive ===== */
@@ -682,6 +907,24 @@ h1, h2, h3, h4, h5, h6 {
 
   .option-btn {
     padding: 0.85rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .sender-photo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .sender-photo-glow {
+    width: 135px;
+    height: 135px;
+  }
+
+  .rose-icon {
+    font-size: 2rem;
+  }
+
+  .sender-label {
     font-size: 0.95rem;
   }
 }

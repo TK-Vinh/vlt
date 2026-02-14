@@ -80,12 +80,11 @@ export default function ResultReveal() {
                     <h2 className="page-title" style={{ fontSize: "1.6rem", marginBottom: "0.5rem" }}>
                         Perfect Match Found!
                     </h2>
-                    <p className="match-name">Your perfect Valentine is Hyun ❤️</p>
                     <p className="page-subtitle" style={{ marginBottom: "1rem", fontSize: "1rem" }}>
                         The stars have aligned. The data doesn&apos;t lie. 💫
                     </p>
                     <button className="btn-primary" onClick={handleAccept}>
-                        Will you accept? 💝
+                        Will you accept to reveal? 💝
                     </button>
                 </div>
             )}

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import FloatingHearts from "../components/FloatingHearts";
 
 const noTexts = ["No 💔", "Are you sure? 🤔", "Think again! 😅", "Please? 🥺", "Pretty please? 😢", "Don't do this 😭"];
@@ -46,7 +47,47 @@ export default function ProposalPage() {
     return (
         <>
             <FloatingHearts />
+
+            {/* Floating roses animation */}
+            <div className="floating-roses">
+                {Array.from({ length: 8 }).map((_, i) => (
+                    <span
+                        key={i}
+                        className="floating-rose"
+                        style={{
+                            left: `${10 + Math.random() * 80}%`,
+                            animationDelay: `${i * 0.7}s`,
+                            animationDuration: `${3 + Math.random() * 2}s`,
+                        }}
+                    >
+                        🌹
+                    </span>
+                ))}
+            </div>
+
             <div className="page-container">
+                {/* Photo + Rose Sender Section */}
+                <div className="proposal-sender">
+                    <div className="sender-photo-wrapper">
+                        <div className="sender-photo-glow" />
+                        <div className="sender-photo">
+                            <Image
+                                src="/photo.jpg"
+                                alt="From me to you"
+                                width={140}
+                                height={140}
+                                style={{ objectFit: "cover", borderRadius: "50%" }}
+                                priority
+                            />
+                        </div>
+                        {/* Animated rose being sent */}
+                        <div className="sending-rose">
+                            <span className="rose-icon">🌹</span>
+                        </div>
+                    </div>
+                    <p className="sender-label">For you, with all my heart...</p>
+                </div>
+
                 <h1 className="proposal-title">
                     Will you be my<br />Valentine? 💝
                 </h1>
